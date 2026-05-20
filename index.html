@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurum Hold'em Solo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <section id="landing" class="landing panel-glow">
+      <div class="brand-mark">A♠</div>
+      <h1>Aurum Hold'em</h1>
+      
+
+      <div class="name-box">
+        <label for="playerName">Nama pemain</label>
+        <input id="playerName" maxlength="18" placeholder="Player" autocomplete="off" />
+      </div>
+
+      <div class="landing-stats">
+        <div>
+          <span>Kredit lokal</span>
+          <strong id="landingCredit">$1,500</strong>
+        </div>
+        <div>
+          <span>Bot</span>
+          <strong>3 adaptif</strong>
+        </div>
+        <div>
+          <span>Blind</span>
+          <strong>$10 / $20</strong>
+        </div>
+      </div>
+
+      <div class="landing-actions">
+        <button id="startBtn" class="btn primary">Mulai Single Player</button>
+        <button id="resetCreditBtn" class="btn ghost">Reset Kredit</button>
+      </div>
+
+      <p class="safe-note">nanti bisa pkeduit asli</p>
+    </section>
+
+    <section id="game" class="game hidden">
+      <header class="topbar panel-glow">
+        <div>
+          <span class="muted">Kredit Kamu</span>
+          <strong id="walletText">$1,500</strong>
+        </div>
+        <div>
+          <span class="muted">Pot</span>
+          <strong id="potText">$0</strong>
+        </div>
+        <div>
+          <span class="muted">Ronde</span>
+          <strong id="phaseText">Idle</strong>
+        </div>
+        <div>
+          <span class="muted">Taruhan tertinggi</span>
+          <strong id="currentBetText">$0</strong>
+        </div>
+        <button id="backBtn" class="btn small ghost">Menu</button>
+      </header>
+
+      <section class="table-wrap">
+        <div class="felt-table">
+          <div class="gold-ring"></div>
+          <div id="seat1" class="seat seat-top-left"></div>
+          <div id="seat2" class="seat seat-top"></div>
+          <div id="seat3" class="seat seat-top-right"></div>
+
+          <div class="center-zone">
+            <div class="dealer-strip">
+              <span id="handCounter">Hand #0</span>
+              <span id="dealerText">Dealer: -</span>
+            </div>
+            <div id="communityCards" class="cards community"></div>
+            <div class="pot-orb">
+              <div class="chip-stack" id="chipStack"></div>
+              <span id="centerPot">$0</span>
+            </div>
+          </div>
+
+          <div id="seat0" class="seat seat-player"></div>
+        </div>
+      </section>
+
+      <section class="control-panel panel-glow">
+        <div class="status-line" id="statusLine">Klik Mulai Hand.</div>
+        <div class="controls">
+          <button id="newHandBtn" class="btn primary">Mulai Hand</button>
+          <button id="foldBtn" class="btn danger" disabled>Fold</button>
+          <button id="callBtn" class="btn" disabled>Check</button>
+          <div class="raise-box">
+            <input id="raiseInput" type="number" min="20" step="10" value="50" />
+            <button id="raiseBtn" class="btn" disabled>Bet / Raise</button>
+          </div>
+          <button id="allInBtn" class="btn warning" disabled>All-in</button>
+        </div>
+      </section>
+
+      <aside class="side-panel panel-glow">
+        <h2>Bot Reading</h2>
+        <div id="botReadout" class="readout"></div>
+        <h2>Log</h2>
+        <div id="logBox" class="log-box"></div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
